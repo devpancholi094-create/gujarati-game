@@ -78,7 +78,7 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
           }
         }
         const newTricks = { ...state.tricks, [winner.playerId]: (state.tricks?.[winner.playerId] || 0) + 1 }
-        const totalTricks = Object.values(newTricks).reduce((a: any, b: any) => a + b, 0)
+        const totalTricks = Object.values(newTricks).reduce((a: any, b: any) => (a as number) + (b as number), 0) as number
         const maxTricks = 52 / order.length
         newState = {
           ...newState,
