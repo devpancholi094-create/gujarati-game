@@ -23,7 +23,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
   const myHand: Card[] = state.hands?.[playerId] || []
   const isMyTurn = state.currentPlayer === playerId && state.phase === 'playing'
 
-  // For 420 bidding phase
   const isBidding = state.phase === 'bidding'
   const [bidAmount, setBidAmount] = useState(5)
 
@@ -40,7 +39,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
     setSelectedCard(null)
 
     try {
-      // Generic trick play - follow led suit or play anything
       const ledSuit = state.ledSuit
       const hasLedSuit = ledSuit ? myHand.some((c: Card) => c.suit === ledSuit) : false
       if (ledSuit && hasLedSuit && card.suit !== ledSuit) {
@@ -58,13 +56,11 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         ledSuit: state.currentTrick?.length === 0 ? card.suit : ledSuit,
       }
 
-      // Advance turn
       const order = state.playerOrder
       const idx = order.indexOf(playerId)
       const nextIdx = (idx + 1) % order.length
 
       if (trick.length === order.length) {
-        // Trick complete - simple resolution: first card's suit wins
         const trumpSuit = state.trump
         let winner = trick[0]
         for (const play of trick.slice(1)) {
@@ -131,7 +127,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
 
   return (
     <div className="min-h-screen flex flex-col p-4">
-      {/* Game info */}
       <div className="flex justify-center gap-6 mb-4 flex-wrap">
         {state.trump && (
           <div className="bg-black/30 rounded-xl px-4 py-2 text-center">
@@ -157,7 +152,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         ))}
       </div>
 
-      {/* Current trick */}
       <div className="flex justify-center gap-4 mb-4">
         {(state.currentTrick || []).map((play: any) => (
           <div key={play.card.id} className="text-center">
@@ -170,7 +164,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         )}
       </div>
 
-      {/* Bidding phase for 420 */}
       {isBidding && state.currentPlayer === playerId && (
         <div className="bg-black/40 rounded-2xl p-4 mb-4 text-center border border-yellow-400/30">
           <h3 className="text-yellow-400 font-bold mb-3">Your Bid</h3>
@@ -193,7 +186,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         </div>
       )}
 
-      {/* Trump selection */}
       {state.phase === 'trump_selection' && state.highestBidder === playerId && (
         <div className="bg-black/40 rounded-2xl p-4 mb-4 text-center border border-yellow-400/30">
           <h3 className="text-yellow-400 font-bold mb-3">Select Trump Suit</h3>
@@ -211,7 +203,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         </div>
       )}
 
-      {/* Turn indicator */}
       <div className="text-center mb-3">
         {message && <div className="text-red-400 text-sm mb-1">{message}</div>}
         {isMyTurn && state.phase === 'playing' && (
@@ -227,7 +218,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         {state.message && <div className="text-green-400 text-sm mt-1">{state.message}</div>}
       </div>
 
-      {/* My hand */}
       {state.phase === 'playing' && (
         <div>
           <div className="text-white/40 text-xs text-center mb-2">Your hand ({myHand.length} cards)</div>
@@ -245,7 +235,6 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
         </div>
       )}
 
-      {/* Round over */}
       {state.phase === 'round_over' && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
           <div className="bg-felt rounded-2xl p-8 text-center max-w-sm w-full border border-yellow-400/30">
@@ -253,7 +242,7 @@ export default function GenericGameTable({ playerId, players, gameState, onUpdat
             <h2 className="text-2xl font-bold text-white mb-4">Round Over!</h2>
             <div className="space-y-2 mb-6">
               {state.playerOrder?.map((pid: string) => {
-                const p = players.find(pl => pl.id === pid)
+                const p = players.find((pl: any) => pl.id === pid)
                 return (
                   <div key={pid} className="flex justify-between text-white px-4">
                     <span>{p?.nickname}</span>
